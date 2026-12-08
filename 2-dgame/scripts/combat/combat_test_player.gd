@@ -122,6 +122,7 @@ func _reset_blood_mist_cooldown() -> void:
 
 func _physics_process(delta: float) -> void:
 	if is_plunging:
+		state_machine.update(self, delta)
 		_process_plunge(delta)
 		return
 	super._physics_process(delta)

@@ -26,6 +26,10 @@ signal parry_performed()
 const PoiseComponent = preload("res://scripts/combat/poise_component.gd")
 const CombatVfx = preload("res://scripts/effects/combat_vfx.gd")
 const ParryResolver = preload("res://scripts/combat/parry_resolver.gd")
+# Story 2D-154: durum çözümü, hareket kilitleri ve girdi niyetleri ayrı bileşenlerde durur
+const PlayerStateMachine = preload("res://scripts/components/player_state_machine.gd")
+const PlayerInput = preload("res://scripts/components/player_input.gd")
+const Act = PlayerStateMachine.Action
 
 # Story 2D-130: Fırlatılabilir İkincil Eşya Sinyalleri
 signal secondary_item_changed(type: String, count: int)
@@ -99,6 +103,7 @@ var is_sliding: bool = false
 var is_rolling: bool = false
 var is_wall_sliding: bool = false
 var is_rebelling: bool = false
+var state_machine: PlayerStateMachine = PlayerStateMachine.new()
 var attack_cooldown_penalty: float = 1.0
 var sword_rebellion: Node = null
 var current_attack_type: String = ""
@@ -487,6 +492,8 @@ func _on_weapon_state_changed(weapon: bool, armed: bool) -> void:
 		sword_overlay.set_drawn(weapon and armed)
 
 func _physics_process(delta: float) -> void:
+	state_machine.update(self, delta)
+
 	# Kombo zamanlayıcısı
 	if combo_timer > 0.0:
 		combo_timer -= delta
@@ -566,13 +573,10 @@ func _physics_process(delta: float) -> void:
 	_check_wall_slide(delta)
 
 	# 7.5. Savunma / Parabolik Kalkan Kontrolü (Yalnızca elde kalkan varken Sağ Tık)
-	var wants_defend: bool = false
-	if not is_dead and not is_hurt and not is_dashing and not is_rolling and not is_sliding:
-		if is_holding_shield and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
-			wants_defend = true
-		# Eğer kalkan kırılmışsa açılamaz
-		if parabolic_shield and parabolic_shield.is_broken:
-			wants_defend = false
+	var wants_defend: bool = is_holding_shield and PlayerInput.defend_held() and _can(Act.DEFEND)
+	# Eğer kalkan kırılmışsa açılamaz
+	if parabolic_shield and parabolic_shield.is_broken:
+		wants_defend = false
 
 	if wants_defend:
 		if not is_defending:
@@ -625,8 +629,7 @@ func _check_wall_slide(_delta: float) -> void:
 				visual_node.scale.x = signf(wall_normal.x)
 
 			# Duvardan zıplama (Wall Jump)
-			var wants_jump = Input.is_action_just_pressed("jump") or Input.is_key_pressed(KEY_SPACE) or Input.is_key_pressed(KEY_W)
-			if wants_jump:
+			if PlayerInput.jump_held() and _can(Act.JUMP):
 				facing_dir = signf(wall_normal.x)
 				if visual_node:
 					visual_node.scale.x = facing_dir
@@ -647,47 +650,39 @@ func _check_wall_slide(_delta: float) -> void:
 ## Hareket ve Beceri Kontrolleri
 func _handle_movement_and_skills(delta: float) -> void:
 	if not can_move:
+		_prev_jump_key_pressed = PlayerInput.jump_held() # Kilitte basılı kalan tuş, kilit kalkınca yeni basış sayılmaz
 		velocity.x = move_toward(velocity.x, 0.0, 800.0 * delta)
 		if is_on_floor() and anim_sprite and not is_attacking:
 			anim_sprite.play("idle")
 		return
 
 	# Yatay Girdi (Vururken de serbestçe hareket edebilme)
-	var move_x: float = 0.0
-	var stick_axis: float = Input.get_axis("move_left", "move_right")
-	if absf(stick_axis) > 0.15:
-		move_x = stick_axis
-	elif Input.is_action_pressed("move_left") or Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
-		move_x -= 1.0
-	elif Input.is_action_pressed("move_right") or Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
-		move_x += 1.0
+	var move_x: float = PlayerInput.move_axis()
 
 	# Yüz Yönü
-	if move_x != 0.0 and not is_wall_sliding and _wall_jump_push_timer <= 0.0:
+	if move_x != 0.0 and _can(Act.TURN) and not is_wall_sliding and _wall_jump_push_timer <= 0.0:
 		facing_dir = 1.0 if move_x > 0.0 else -1.0
 		if visual_node:
 			visual_node.scale.x = facing_dir
 
 	# 1. Dash (Shift)
-	var wants_dash = (Input.is_key_pressed(KEY_SHIFT) or Input.is_physical_key_pressed(KEY_SHIFT) or Input.is_action_just_pressed("dash")) and not is_defending
-	if wants_dash and can_dash and not is_attacking and not is_crouching:
+	if PlayerInput.dash_held() and can_dash and _can(Act.DASH):
 		perform_dash()
 		return
 
 	# 2. Dodge Roll (Alt veya C)
-	var wants_roll = (Input.is_key_pressed(KEY_ALT) or Input.is_physical_key_pressed(KEY_ALT) or Input.is_key_pressed(KEY_C)) and is_on_floor() and not is_defending
-	if wants_roll and not is_attacking and not is_rolling and not is_sliding:
+	if PlayerInput.roll_held() and is_on_floor() and _can(Act.ROLL):
 		perform_roll()
 		return
 
 	# 3. Slide (Hızlı koşarken Ctrl'e basılırsa)
-	var wants_crouch_key = (Input.is_key_pressed(KEY_CTRL) or Input.is_physical_key_pressed(KEY_CTRL) or Input.is_action_pressed("crouch")) and not is_defending
-	if wants_crouch_key and is_on_floor() and absf(velocity.x) > 170.0 and not is_sliding and not is_attacking:
+	var wants_crouch_key: bool = PlayerInput.crouch_held() and not is_defending
+	if wants_crouch_key and is_on_floor() and absf(velocity.x) > 170.0 and _can(Act.SLIDE):
 		perform_slide()
 		return
 
 	# 4. Eğilme (Ctrl tuşu)
-	var wants_crouch = wants_crouch_key and is_on_floor() and not is_attacking and not is_sliding and not is_defending
+	var wants_crouch: bool = wants_crouch_key and is_on_floor() and _can(Act.CROUCH)
 	if wants_crouch != is_crouching:
 		if not wants_crouch and _has_ceiling_overhead():
 			is_crouching = true
@@ -700,20 +695,13 @@ func _handle_movement_and_skills(delta: float) -> void:
 		_set_collision_box(NORMAL_COL_SIZE, NORMAL_COL_POS)
 
 	# 5. Zıplama Girdisi (Coyote Time, Buffer, Double Jump & Platformdan Aşağı İnme)
-	var raw_jump_down: bool = Input.is_action_pressed("jump") \
-		or Input.is_key_pressed(KEY_SPACE) \
-		or Input.is_physical_key_pressed(KEY_SPACE) \
-		or Input.is_key_pressed(KEY_W) \
-		or Input.is_physical_key_pressed(KEY_W) \
-		or Input.is_key_pressed(KEY_UP) \
-		or Input.is_physical_key_pressed(KEY_UP) \
-		or Input.is_action_pressed("ui_up")
+	var raw_jump_down: bool = PlayerInput.jump_held()
 	var jump_just_pressed: bool = (raw_jump_down and not _prev_jump_key_pressed) or Input.is_action_just_pressed("jump")
 	_prev_jump_key_pressed = raw_jump_down
 
 	# Aşağı Yön + Zıplama: Tek yönlü platformdan kontrollü aşağı inme
 	var wants_down: bool = _is_down_input_pressed()
-	if jump_just_pressed and wants_down and is_on_floor() and not is_attacking and not is_sliding and not is_defending and not is_rolling:
+	if jump_just_pressed and wants_down and is_on_floor() and _can(Act.DROP_THROUGH):
 		var platform: CollisionObject2D = _get_current_one_way_platform()
 		if platform:
 			_start_drop_through_platform(platform)
@@ -722,12 +710,12 @@ func _handle_movement_and_skills(delta: float) -> void:
 	if jump_just_pressed:
 		_jump_buffer_timer = jump_buffer_time
 
-	if (_coyote_timer > 0.0 or is_on_floor()) and _jump_buffer_timer > 0.0 and not is_attacking and not is_crouching and not is_sliding and not is_defending:
+	if (_coyote_timer > 0.0 or is_on_floor()) and _jump_buffer_timer > 0.0 and _can(Act.JUMP):
 		velocity.y = jump_velocity
 		_coyote_timer = 0.0
 		_jump_buffer_timer = 0.0
 		_play_sfx("jump", -4.0)
-	elif jump_just_pressed and double_jump_unlocked and _air_jumps_left > 0 and not is_on_floor() and not is_wall_sliding and not is_attacking and not is_defending:
+	elif jump_just_pressed and double_jump_unlocked and _air_jumps_left > 0 and not is_on_floor() and not is_wall_sliding and _can(Act.JUMP):
 		# Çift Zıplama (Double Jump)
 		_air_jumps_left -= 1
 		velocity.y = jump_velocity * 0.88
@@ -788,8 +776,7 @@ func _stop_slide() -> void:
 	if not is_sliding:
 		return
 	is_sliding = false
-	var wants_crouch_key = Input.is_key_pressed(KEY_CTRL) or Input.is_physical_key_pressed(KEY_CTRL) or Input.is_action_pressed("crouch")
-	if wants_crouch_key or _has_ceiling_overhead():
+	if PlayerInput.crouch_held() or _has_ceiling_overhead():
 		is_crouching = true
 		_set_collision_box(LOW_COL_SIZE, LOW_COL_POS)
 	else:
@@ -879,7 +866,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 
 	# Saldırı Girdileri (Kılıç varsa ve savunmada/isyanda DEĞİLKEN)
-	if has_sword and not is_attacking and not is_rolling and not is_dashing and not is_sliding and not is_defending and not is_rebelling:
+	if has_sword and not is_rebelling and _can(Act.ATTACK):
 		# Sol Tık / J: Hafif Saldırı / Kombo / Eğilerek Saldırı
 		if (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) \
 				or (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_J) \
@@ -958,7 +945,7 @@ func toggle_shield_in_hand() -> void:
 
 ## [F] Tuşu ile İkincil Fırlatılabilir Eşyayı Atar (Story 2D-130)
 func throw_secondary() -> bool:
-	if is_dead or is_hurt or is_sliding or is_rolling or is_dashing or not can_move:
+	if not _can(Act.THROW):
 		return false
 
 	var current_ammo: int = secondary_inventory.get(active_secondary_type, 0)
@@ -1346,7 +1333,10 @@ func _apply_attack_damage(damage: int) -> void:
 					_deal_damage_to_target(target, damage)
 
 	deal_damage.call()
-	get_tree().create_timer(0.12).timeout.connect(deal_damage)
+	get_tree().create_timer(0.12).timeout.connect(func():
+		if not is_dead and not is_hurt and can_move: # Kesilen saldırının ikinci vuruş taraması yapılmaz
+			deal_damage.call()
+	)
 	get_tree().create_timer(0.28).timeout.connect(func():
 		if attack_area:
 			attack_area.monitoring = false
@@ -1871,12 +1861,12 @@ func _exit_tree() -> void:
 
 # --- Tek Yönlü Platformdan Kontrollü Aşağı İnme Mekaniği ---
 func _is_down_input_pressed() -> bool:
-	return Input.is_action_pressed("move_down") \
-		or Input.is_key_pressed(KEY_S) \
-		or Input.is_physical_key_pressed(KEY_S) \
-		or Input.is_key_pressed(KEY_DOWN) \
-		or Input.is_physical_key_pressed(KEY_DOWN) \
-		or Input.is_action_pressed("ui_down")
+	return PlayerInput.down_held()
+
+
+## Eylem şu anki durumda başlatılabilir mi? (kilit tablosu: PlayerStateMachine.ALLOWED)
+func _can(action: int) -> bool:
+	return state_machine.can(self, action)
 
 
 func _is_one_way_platform(collider: CollisionObject2D) -> bool:

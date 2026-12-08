@@ -76,6 +76,8 @@ Several managers persist their own keys into the shared `user://game_settings.js
 
 `scripts/player.gd` (`class_name Player`) is the full controller: movement, dash/slide/roll, wall jump, combo attacks, shield/parry, throwables, sword overlay. `scripts/combat/combat_test_player.gd` extends it with the chapter-2 mechanics (sword rebellion, heal, blood-mist dash).
 
+The `is_*` flags on the player stay the source of truth (other scripts read and write them), but nothing should start an action by checking them directly. `scripts/components/player_state_machine.gd` resolves the flags into one `State`, holds the lock table (`ALLOWED`: which actions may start in which state), clears conflicting flags on hurt/death and force-ends timed states that overrun. New player actions ask `_can(Act.X)` and add a row to that table. Movement intents are read in `scripts/components/player_input.gd` so keyboard, mouse and controller go through the same rules — don't poll `Input` for movement elsewhere. Tests: `verify_player_state_machine.gd`, `verify_player_input_parity.gd` (shared rig in `tests/player_test_rig.gd`).
+
 Despite the name, **`scenes/combat/test_player.tscn` is the production player** — every level instances it as a node named `CombatPlayer`. `scenes/player.tscn` is only used by `main.tscn` and some verify scripts.
 
 ### Levels
