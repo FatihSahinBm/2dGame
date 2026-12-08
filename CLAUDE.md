@@ -48,6 +48,7 @@ Other entry points:
 - `qa/playthrough/run_play.ps1 -Mode scenario -Scenario PLAY-002` (or `-Mode campaign`) — input-driven bot playthrough. Runs in a **real window, not headless**; writes logs, screenshots and bug reports under `qa/playthrough/`. Exit 1 = FAIL, 2 = BLOCKED.
 - `tools/capture_*.gd` — screenshot capture scripts (need a window, so no `--headless`).
 - `tools/*.py`, `scripts/tools/*.py` — one-off asset generators (sprites, `.tres` SpriteFrames, SFX). `python 2-dgame/tools/test_vlad_integrity.py` is run from the **repo root**.
+- `tools/bench_spawn_pooling.gd` — spawn-cost benchmark for projectiles, damage labels and hit effects (with and without `--headless`). Object pooling was measured and deliberately not added; read `qa/performance/2D-151_nesne_havuzlama.md` before introducing a pool.
 - `scratch/` is git-ignored.
 
 ## Architecture
