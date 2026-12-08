@@ -6,6 +6,46 @@
   "title_en": "Night Attack at Târgovişte & Walls of Blood",
   "synopsis": "Zaman yırtığından 15. yüzyıl Eflak ormanlarına savrulan ana karakter, Vlad Tepeş'in Osmanlı ordugahına düzenlediği gece baskınının ortasına düşer. Askeri bir çıkar ortaklığıyla Fatih Sultan Mehmed ile yolları kesişir. Karakter dünyayı kurtarmak için değil, Vlad'ın koruduğu Kalp Parçası'na ulaşmak için savaşır; kılıcına hapsedilmiş dost ruhu ise ahlaksız eylemlere madeni çığlıklarla direnir.",
   "synopsis_en": "Hurled through the time rift into 15th-century Wallachian forests, the hero lands in the middle of Vlad the Impaler's nocturnal attack on the Ottoman encampment. Out of strategic necessity, paths cross with Sultan Mehmed II. The protagonist fights not to save the realm, but to seize the Heart Shard Vlad safeguards, while the soul trapped inside the blade shrieks against dishonorable deeds.",
+  "codex": [
+    {
+      "id": "wallachian_ghoul",
+      "category": "enemies",
+      "icon_path": "res://assets/ui/portraits/portrait_ghoul.png",
+      "title": "Eflak Ghoul'u",
+      "title_en": "Wallachian Ghoul",
+      "subtitle": "Kazıkların Altında Beslenen Leş Yiyici",
+      "subtitle_en": "Carrion Eater Beneath the Stakes",
+      "era": "Eflak Mahzenleri — 1462",
+      "era_en": "Wallachian Vaults — 1462",
+      "description": "Vlad'ın kazıklı ormanlarında ve zindanlarında leşle beslenirken insanlığını yitirmiş, kefen paçavraları içindeki sıska yaratıklar. Hızla koşar, pençeleriyle atılır ve karşılık görmeden geri çekilir.",
+      "description_en": "Gaunt creatures in burial rags that lost their humanity feeding on the dead beneath Vlad's stakes and dungeons. They sprint in, lunge with their claws and pull back before you can answer.",
+      "tactics": "Atılmadan önce kısa bir an kızarır; o an yana çekil veya savuştur. Geri çekilirken peşine düşme, yeniden gelmesini bekle. Boşlukların ve yüksek çıkıntıların üstüne ulaşamaz. Ölünce bıraktığı çürük sisin içinde durma.",
+      "tactics_en": "It flashes red for an instant before lunging; sidestep or parry then. Do not chase it as it retreats, let it come back. It cannot reach across gaps or up to high ledges. Do not stand in the rot mist it leaves when it dies.",
+      "weakness": "Savuşturma, Kutsal Su ve Yüksek Zemin",
+      "weakness_en": "Parry, Holy Water & High Ground",
+      "stats_summary": "Tehlike: ⭐⭐ | Can: 70 | Hasar: 14 | Ölümde: Çürük Sis (2 sn, en çok 18 hasar)",
+      "stats_summary_en": "Threat: ⭐⭐ | HP: 70 | Attack: 14 | On death: Rot Mist (2 s, 18 damage max)"
+    },
+    {
+      "id": "wallachian_shield_guard",
+      "category": "enemies",
+      "icon_path": "res://assets/ui/portraits/portrait_shield_guard.png",
+      "title": "Eflak Kalkanlı Muhafızı",
+      "title_en": "Wallachian Shield Guard",
+      "subtitle": "Ejder Tarikatı'nın Kule Kalkanları",
+      "subtitle_en": "Tower Shields of the Order of the Dragon",
+      "era": "Târgoviște Surları — 1462",
+      "era_en": "Walls of Târgoviște — 1462",
+      "description": "Voyvodanın kale muhafızları: kararmış çelik zırh, kızıl pelerin ve ejder armalı kule kalkanı. Ağır adımlarla ilerler, kalkanın arkasından mızrak saplarlar.",
+      "description_en": "The voivode's castle guard: blackened steel, crimson cloak and a tower shield bearing the dragon. They advance with heavy steps and thrust their spear from behind the shield.",
+      "tactics": "Önden vurma: kalkan hasarın çoğunu emer. Ağır döner; atıl veya takla atarak arkasına geç ve oradan vur. Üst üste ağır vuruşlar duruşunu kırar, kalkanı kısa süre iner.",
+      "tactics_en": "Do not strike from the front: the shield soaks up most of the damage. He turns slowly; dash or roll behind him and strike from there. Repeated heavy blows break his poise and drop the shield for a moment.",
+      "weakness": "Arkadan Saldırı ve Duruş Kırma",
+      "weakness_en": "Attacks from Behind & Poise Break",
+      "stats_summary": "Tehlike: ⭐⭐⭐ | Can: 150 | Hasar: 20 | Kalkan: Önden %80 azaltma",
+      "stats_summary_en": "Threat: ⭐⭐⭐ | HP: 150 | Attack: 20 | Shield: 80% reduction from the front"
+    }
+  ],
   "dialogues": {
     "commander_rescue": [
       {

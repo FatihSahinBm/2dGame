@@ -1,0 +1,17 @@
+{
+  "character": "ghoul",
+  "target_height": 50,
+  "scale_reference": "idle",
+  "align": "ground",
+  "colors": 64,
+  "out_dir": "../../assets/characters/ghoul",
+  "res_dir": "res://assets/characters/ghoul",
+  "preview_dir": "../../../output/wallachia_minions/ghoul/preview",
+  "animations": [
+    { "name": "idle", "sheet": "../../../output/wallachia_minions/ghoul/idle_raw.png", "frames": 4, "fps": 5, "loop": true },
+    { "name": "run", "sheet": "../../../output/wallachia_minions/ghoul/run_raw.png", "frames": 6, "fps": 12, "loop": true },
+    { "name": "attack", "sheet": "../../../output/wallachia_minions/ghoul/attack_raw.png", "frames": 6, "fps": 14, "loop": false, "grounded": false },
+    { "name": "hurt", "sheet": "../../../output/wallachia_minions/ghoul/hurt_raw.png", "frames": 4, "fps": 12, "loop": false },
+    { "name": "death", "sheet": "../../../output/wallachia_minions/ghoul/death_raw.png", "frames": 6, "fps": 7, "loop": false, "scale_frames": [0] }
+  ]
+}

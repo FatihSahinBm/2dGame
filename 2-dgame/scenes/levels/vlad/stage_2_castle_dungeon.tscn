@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://stage2_castle_dungeon_01"]
+[gd_scene load_steps=23 format=3 uid="uid://stage2_castle_dungeon_01"]
 
 [ext_resource type="Script" path="res://scripts/levels/vlad/stage_2_castle_dungeon.gd" id="1_stage"]
 [ext_resource type="PackedScene" path="res://scenes/combat/test_player.tscn" id="2_player"]
@@ -33,6 +33,8 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/wall_torch.tscn" id="31_torch"]
 [ext_resource type="Texture2D" path="res://assets/effects/lighting/light_radial_falloff.png" id="32_light_tex"]
 [ext_resource type="Script" path="res://scripts/objects/flickering_light_2d.gd" id="33_flicker"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ghoul.tscn" id="90_ghoul"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/shield_guard.tscn" id="91_shield_guard"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_entrance"]
 size = Vector2(400, 50)
@@ -535,6 +537,16 @@ position = Vector2(1850, 545)
 
 [node name="CeilingLurker3" parent="Enemies" instance=ExtResource("6_lurker")]
 position = Vector2(1680, 230)
+
+[node name="CorridorGhoul" parent="Enemies" instance=ExtResource("90_ghoul")]
+position = Vector2(1400, 545)
+
+[node name="GateGhoul" parent="Enemies" instance=ExtResource("90_ghoul")]
+position = Vector2(2060, 545)
+patrol_radius = 70.0
+
+[node name="CorridorShieldGuard" parent="Enemies" instance=ExtResource("91_shield_guard")]
+position = Vector2(1760, 545)
 
 [node name="BloodAltarGate" type="Area2D" parent="."]
 position = Vector2(2180, 465)

@@ -244,7 +244,9 @@ func _apply_solid_hit(surface: Node2D) -> void:
 
 
 func _deliver_damage(target: Node2D, amount: int) -> void:
-	if target.has_method("take_damage"):
+	if target.has_method("is_shield_up"):
+		target.take_damage(amount, self) # Kalkanlı hedef: geliş yönü bilinsin (Story 2D-142)
+	elif target.has_method("take_damage"):
 		target.take_damage(amount)
 	elif target.has_method("hit"):
 		target.hit(amount)

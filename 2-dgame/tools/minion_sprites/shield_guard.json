@@ -1,0 +1,18 @@
+{
+  "character": "shield_guard",
+  "target_height": 66,
+  "scale_reference": "idle",
+  "align": "ground",
+  "colors": 64,
+  "out_dir": "../../assets/characters/shield_guard",
+  "res_dir": "res://assets/characters/shield_guard",
+  "preview_dir": "../../../output/wallachia_minions/shield_guard/preview",
+  "animations": [
+    { "name": "idle", "sheet": "../../../output/wallachia_minions/shield_guard/idle_raw.png", "frames": 4, "fps": 4, "loop": true },
+    { "name": "walk", "sheet": "../../../output/wallachia_minions/shield_guard/walk_raw.png", "frames": 6, "fps": 7, "loop": true },
+    { "name": "attack", "sheet": "../../../output/wallachia_minions/shield_guard/attack_raw.png", "frames": 6, "fps": 11, "loop": false, "min_gap": 1 },
+    { "name": "block", "sheet": "../../../output/wallachia_minions/shield_guard/block_raw.png", "frames": 4, "fps": 10, "loop": false },
+    { "name": "hurt", "sheet": "../../../output/wallachia_minions/shield_guard/hurt_raw.png", "frames": 4, "fps": 7, "loop": false },
+    { "name": "death", "sheet": "../../../output/wallachia_minions/shield_guard/death_raw.png", "frames": 6, "fps": 6, "loop": false, "scale_frames": [0] }
+  ]
+}

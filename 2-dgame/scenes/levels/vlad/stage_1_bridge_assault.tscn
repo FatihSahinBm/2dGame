@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" path="res://assets/environment/castle/gothic_portcullis.png" id="16_portcullis"]
 [ext_resource type="Texture2D" path="res://assets/environment/castle/gothic_door_left.png" id="17_door_l"]
 [ext_resource type="Texture2D" path="res://assets/environment/castle/gothic_door_right.png" id="18_door_r"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/shield_guard.tscn" id="91_shield_guard"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(2700, 60)
@@ -140,6 +141,9 @@ position = Vector2(1840, 560)
 
 [node name="Bat2" parent="Wave3" instance=ExtResource("8_bat")]
 position = Vector2(1800, 420)
+
+[node name="BridgeShieldGuard" parent="Wave2" instance=ExtResource("91_shield_guard")]
+position = Vector2(1540, 560)
 
 [node name="BossEncounter" type="Node2D" parent="."]
 

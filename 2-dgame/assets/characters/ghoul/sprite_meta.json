@@ -1,0 +1,36 @@
+{
+  "character": "ghoul",
+  "cell_size": [
+    86,
+    65
+  ],
+  "align": "ground",
+  "baseline_y": 63,
+  "animations": {
+    "idle": {
+      "frames": 4,
+      "fps": 5,
+      "loop": true
+    },
+    "run": {
+      "frames": 6,
+      "fps": 12,
+      "loop": true
+    },
+    "attack": {
+      "frames": 6,
+      "fps": 14,
+      "loop": false
+    },
+    "hurt": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false
+    },
+    "death": {
+      "frames": 6,
+      "fps": 7,
+      "loop": false
+    }
+  }
+}

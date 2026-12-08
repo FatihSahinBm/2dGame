@@ -7,6 +7,7 @@ extends RefCounted
 ##   ChapterDataRegistry.register_quests(self) / ChapterDataRegistry.register_codex(self)
 
 const DATA_DRIVEN_CHAPTERS: Array[String] = [
+	"res://data/story/chapter_2_vlad.json", # Yalnızca "codex" bloğu (Story 2D-142); görevleri kodda kayıtlı
 	"res://data/story/chapter_3_egypt.json",
 	"res://data/story/chapter_4_ww2.json",
 	"res://data/story/chapter_5_future.json",

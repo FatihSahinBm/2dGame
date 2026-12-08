@@ -109,6 +109,8 @@ Turkish is the default and fallback locale. Any new player-facing string needs b
 - Damage is duck-typed: anything hittable implements `take_damage(amount, ...)` and joins the `damageable` group. Extra parameters vary by script, so check the target's signature.
 - Groups carry most cross-object lookup: `player`, `enemies`, `allies`, `damageable`, `burnable`, `interactables`, `reflectable_projectile`, `player_projectiles`.
 - Physics layers are unnamed in `project.godot`; the convention in code is bit 1 = world and character bodies, bit 2 = enemies, bit 3 (value 4) = barricades / interactables / hitboxes, bit 5 (value 16) = shield.
+- Directional shields: a target that exposes `is_shield_up()` (the Wallachian shield guard) takes `take_damage(amount, source)`; pass the attacker or projectile as `source` so the front/back rule can apply. Damage without a source is never reduced.
+- Enemy ledge/wall checks go through `scripts/components/ground_probe.gd`, which ignores character bodies (the player shares collision layer 1 with the world).
 - Killing or sacrificing allies raises `GameState` corruption, which triggers the sword-rebellion mechanic and shifts the ending.
 
 ### Rendering and physics settings worth knowing

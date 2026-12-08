@@ -45,26 +45,30 @@ class Frame:
     lift: int            # Zemin çizgisinden yükseklik (px); 0 = ayak yerde
 
 
-def _runs(mask_1d: np.ndarray) -> list[tuple[int, int]]:
+def _runs(mask_1d: np.ndarray, min_gap: int = MIN_GAP_PX) -> list[tuple[int, int]]:
     """True bölgelerini (başlangıç, bitiş) olarak döndürür; dar boşlukları birleştirir."""
     idx = np.flatnonzero(mask_1d)
     if idx.size == 0:
         return []
-    breaks = np.flatnonzero(np.diff(idx) > MIN_GAP_PX)
+    breaks = np.flatnonzero(np.diff(idx) > min_gap)
     starts = np.concatenate(([idx[0]], idx[breaks + 1]))
     ends = np.concatenate((idx[breaks], [idx[-1]])) + 1
     return [(int(s), int(e)) for s, e in zip(starts, ends) if e - s >= MIN_RUN_PX]
 
 
-def cut_frames(sheet_path: Path, expected: int) -> list[RawFrame]:
-    """Sayfadaki kareleri okuma sırasıyla (soldan sağa, yukarıdan aşağıya) keser."""
+def cut_frames(sheet_path: Path, expected: int, min_gap: int = MIN_GAP_PX) -> list[RawFrame]:
+    """Sayfadaki kareleri okuma sırasıyla (soldan sağa, yukarıdan aşağıya) keser.
+
+    min_gap: iki kareyi ayıran en dar sütun boşluğu. Uzun silahlı karelerde komşu kareler
+    birbirine çok yaklaşırsa animasyon yapılandırmasında "min_gap" ile küçültülür.
+    """
     sheet = Image.open(sheet_path).convert("RGBA")
     mask = np.array(sheet)[..., 3] >= ALPHA_CUT
     frames: list[RawFrame] = []
     for row_y0, row_y1 in _runs(mask.any(axis=1)):
         band = mask[row_y0:row_y1]
         boxes = []
-        for x0, x1 in _runs(band.any(axis=0)):
+        for x0, x1 in _runs(band.any(axis=0), min_gap):
             ys = np.flatnonzero(band[:, x0:x1].any(axis=1))
             boxes.append((x0, row_y0 + int(ys[0]), x1, row_y0 + int(ys[-1]) + 1))
         ground_y = max(b[3] for b in boxes)
@@ -152,7 +156,8 @@ def main(config_path: Path) -> None:
     centered = cfg.get("align", "ground") == "center"
     animations = cfg["animations"]
 
-    raw = {a["name"]: cut_frames((base / a["sheet"]).resolve(), a["frames"]) for a in animations}
+    raw = {a["name"]: cut_frames((base / a["sheet"]).resolve(), a["frames"], a.get("min_gap", MIN_GAP_PX))
+           for a in animations}
     ref = raw[cfg["scale_reference"]]
     ref_scale = cfg["target_height"] / float(np.median([f.crop.height for f in ref]))
     ref_area = float(np.median([f.area for f in ref])) * ref_scale ** 2

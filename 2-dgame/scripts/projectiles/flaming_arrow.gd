@@ -33,7 +33,9 @@ func setup(pos: Vector2, dir: Vector2) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.has_method("take_damage"):
+	if body.has_method("is_shield_up"):
+		body.take_damage(damage, self) # Kalkanlı hedef: geliş yönü bilinsin (Story 2D-142)
+	elif body.has_method("take_damage"):
 		body.take_damage(damage)
 	elif body.has_method("hit"):
 		body.hit(damage)
