@@ -70,6 +70,8 @@ Other entry points:
 | `InputRemap` | Key/controller rebinding: the editable action list, conflict rules, reset to defaults, persistence (`input_bindings` in `game_settings.json`), and rewriting key hints for rebound actions. UI is `scripts/ui/keybind_dialog.gd`, opened from the settings dialog. |
 | `WeatherManager` | Weather effects. |
 
+`AudioManager` plays procedural sounds through `AudioStreamGenerator`. A generator must outlive its playback (the playback holds a raw pointer to it), so the manager keeps the most recent ones alive and deliberately does not free them at shutdown; freeing one early crashes the audio thread intermittently, typically at exit. Don't "tidy" that keep-alive away.
+
 Several managers persist their own keys into the shared `user://game_settings.json` by read-merge-write; follow that pattern rather than overwriting the file.
 
 **Autoloads are reached by path, not by global name**: `get_node_or_null("/root/GameState")` followed by `has_method` / `"prop" in node` checks. This is deliberate — it lets scenes and scripts load inside the `--script` test harnesses and in isolation. Keep new code consistent with it.

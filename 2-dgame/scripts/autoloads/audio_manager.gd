@@ -62,6 +62,12 @@ var _combat_cooldown_timer: float = 0.0
 
 # Ses kayıtları (key -> AudioStream veya Callable)
 var _sound_registry: Dictionary = {}
+## Son oluşturulan prosedürel üreteç akışları. AudioStreamGeneratorPlayback, üretecine ham
+## işaretçiyle bağlıdır: üreteç, çalması süren (veya durdurulup sönümlenen) playback'ten önce
+## serbest kalırsa ses iş parçacığı serbest belleğe erişir ve oyun çöker. Bu halka, havuzdaki
+## çalıcı yeniden kullanıldığında eski üreteci canlı tutar; çıkışta bkz. _exit_tree.
+const GENERATOR_KEEPALIVE_COUNT: int = 48
+var _generator_keepalive: Array[AudioStreamGenerator] = []
 
 # SFX Havuzu
 var _sfx_pool: Array[AudioStreamPlayer] = []
@@ -410,6 +416,11 @@ func stop_all_sfx() -> void:
 
 
 func _exit_tree() -> void:
+	# Oyun kapanırken son üreteçler bilerek serbest bırakılmaz (referansları bir artırılır):
+	# durdurulan playback'ler ses iş parçacığında sönümlenirken üreteçleri hâlâ okunur ve ses
+	# sunucusu sahne ağacından sonra kapanır. Süreç zaten sonlandığı için bu bellek geri verilir.
+	for generator: AudioStreamGenerator in _generator_keepalive:
+		generator.reference()
 	stop_all_sfx()
 	if _music_player_a:
 		_music_player_a.stop()
@@ -1034,6 +1045,9 @@ func _resolve_stream(sound: Variant) -> AudioStream:
 				var gen := AudioStreamGenerator.new()
 				gen.mix_rate = 22050.0
 				gen.buffer_length = 2.5 if sound == "bell_toll" else 1.0
+				_generator_keepalive.append(gen)
+				if _generator_keepalive.size() > GENERATOR_KEEPALIVE_COUNT:
+					_generator_keepalive.pop_front()
 				return gen
 
 		var extensions: Array[String] = [".wav", ".mp3", ".ogg"]

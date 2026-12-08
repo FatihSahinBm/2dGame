@@ -313,8 +313,13 @@ func _physics_process(_delta: float) -> void:
 			_on_vlad_boss_defeated()
 
 
+## Boss düğümü sahneden çıkıyor. Bu yalnızca boss gerçekten öldüyse yenilgidir: sinyal bölüm
+## kapatılırken de (sahne değişimi, yeniden başlatma, oyundan çıkış) gelir ve o durumda yenilgi
+## akışı (istatistik, görev, zafer müziği, son sözler) başlatılmamalıdır.
 func _on_vlad_boss_tree_exiting() -> void:
-	if not _boss_defeated:
+	if _boss_defeated or not is_instance_valid(vlad_boss):
+		return
+	if "current_health" in vlad_boss and int(vlad_boss.current_health) <= 0:
 		_on_vlad_boss_defeated()
 
 
