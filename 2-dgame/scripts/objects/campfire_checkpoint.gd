@@ -432,7 +432,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if activation_mode == ActivationMode.TOUCH_ONLY:
 		return
 
-	if event.is_action_pressed("interact") or (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E):
+	if event.is_action_pressed("interact"):
 		ignite_and_rest(_player_in_range)
 		if get_viewport():
 			get_viewport().set_input_as_handled()

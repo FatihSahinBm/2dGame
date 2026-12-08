@@ -29,6 +29,7 @@ const ParryResolver = preload("res://scripts/combat/parry_resolver.gd")
 # Story 2D-154: durum çözümü, hareket kilitleri ve girdi niyetleri ayrı bileşenlerde durur
 const PlayerStateMachine = preload("res://scripts/components/player_state_machine.gd")
 const PlayerInput = preload("res://scripts/components/player_input.gd")
+const InputDefaults = preload("res://scripts/components/input_defaults.gd")
 const Act = PlayerStateMachine.Action
 
 # Story 2D-130: Fırlatılabilir İkincil Eşya Sinyalleri
@@ -362,126 +363,7 @@ func _setup_ally_collision_exceptions() -> void:
 
 
 func _ensure_input_actions() -> void:
-	if not InputMap.has_action("interact"):
-		InputMap.add_action("interact")
-		var ev = InputEventKey.new()
-		ev.physical_keycode = KEY_E
-		InputMap.action_add_event("interact", ev)
-
-	if not InputMap.has_action("drop_item"):
-		InputMap.add_action("drop_item")
-		var ev = InputEventKey.new()
-		ev.physical_keycode = KEY_G
-		InputMap.action_add_event("drop_item", ev)
-
-	if not InputMap.has_action("attack_light"):
-		InputMap.add_action("attack_light")
-		var ev_m = InputEventMouseButton.new()
-		ev_m.button_index = MOUSE_BUTTON_LEFT
-		InputMap.action_add_event("attack_light", ev_m)
-		var ev_k = InputEventKey.new()
-		ev_k.physical_keycode = KEY_J
-		InputMap.action_add_event("attack_light", ev_k)
-
-	if not InputMap.has_action("attack_heavy"):
-		InputMap.add_action("attack_heavy")
-		var ev_m = InputEventMouseButton.new()
-		ev_m.button_index = MOUSE_BUTTON_RIGHT
-		InputMap.action_add_event("attack_heavy", ev_m)
-		var ev_k = InputEventKey.new()
-		ev_k.physical_keycode = KEY_K
-		InputMap.action_add_event("attack_heavy", ev_k)
-
-	if not InputMap.has_action("dash"):
-		InputMap.add_action("dash")
-		var ev = InputEventKey.new()
-		ev.physical_keycode = KEY_SHIFT
-		InputMap.action_add_event("dash", ev)
-
-	if not InputMap.has_action("crouch"):
-		InputMap.add_action("crouch")
-		var ev = InputEventKey.new()
-		ev.physical_keycode = KEY_CTRL
-		InputMap.action_add_event("crouch", ev)
-
-	if not InputMap.has_action("roll"):
-		InputMap.add_action("roll")
-		var ev_alt = InputEventKey.new()
-		ev_alt.physical_keycode = KEY_ALT
-		InputMap.action_add_event("roll", ev_alt)
-		var ev_c = InputEventKey.new()
-		ev_c.physical_keycode = KEY_C
-		InputMap.action_add_event("roll", ev_c)
-
-	if not InputMap.has_action("toggle_weapon"):
-		InputMap.add_action("toggle_weapon")
-		var ev = InputEventKey.new()
-		ev.physical_keycode = KEY_1
-		InputMap.action_add_event("toggle_weapon", ev)
-
-	if not InputMap.has_action("jump"):
-		InputMap.add_action("jump")
-		var ev_space = InputEventKey.new()
-		ev_space.physical_keycode = KEY_SPACE
-		InputMap.action_add_event("jump", ev_space)
-		var ev_w = InputEventKey.new()
-		ev_w.physical_keycode = KEY_W
-		InputMap.action_add_event("jump", ev_w)
-
-	if not InputMap.has_action("move_left"):
-		InputMap.add_action("move_left")
-		var ev_a = InputEventKey.new()
-		ev_a.physical_keycode = KEY_A
-		InputMap.action_add_event("move_left", ev_a)
-		var ev_left = InputEventKey.new()
-		ev_left.physical_keycode = KEY_LEFT
-		InputMap.action_add_event("move_left", ev_left)
-
-	if not InputMap.has_action("move_right"):
-		InputMap.add_action("move_right")
-		var ev_d = InputEventKey.new()
-		ev_d.physical_keycode = KEY_D
-		InputMap.action_add_event("move_right", ev_d)
-		var ev_right = InputEventKey.new()
-		ev_right.physical_keycode = KEY_RIGHT
-		InputMap.action_add_event("move_right", ev_right)
-
-	if not InputMap.has_action("move_down"):
-		InputMap.add_action("move_down")
-		var ev_s = InputEventKey.new()
-		ev_s.physical_keycode = KEY_S
-		ev_s.keycode = KEY_S
-		InputMap.action_add_event("move_down", ev_s)
-		var ev_down = InputEventKey.new()
-		ev_down.physical_keycode = KEY_DOWN
-		ev_down.keycode = KEY_DOWN
-		InputMap.action_add_event("move_down", ev_down)
-
-	if InputMap.has_action("ui_defend"):
-		InputMap.erase_action("ui_defend")
-	if InputMap.has_action("defend"):
-		InputMap.erase_action("defend")
-
-	if not InputMap.has_action("toggle_shield"):
-		InputMap.add_action("toggle_shield")
-		var ev_3 = InputEventKey.new()
-		ev_3.physical_keycode = KEY_3
-		InputMap.action_add_event("toggle_shield", ev_3)
-		var ev_kp3 = InputEventKey.new()
-		ev_kp3.physical_keycode = KEY_KP_3
-		InputMap.action_add_event("toggle_shield", ev_kp3)
-
-	if not InputMap.has_action("throw_secondary"):
-		InputMap.add_action("throw_secondary")
-		var ev_f = InputEventKey.new()
-		ev_f.physical_keycode = KEY_F
-		InputMap.action_add_event("throw_secondary", ev_f)
-
-	if not InputMap.has_action("cycle_secondary"):
-		InputMap.add_action("cycle_secondary")
-		var ev_q = InputEventKey.new()
-		ev_q.physical_keycode = KEY_Q
-		InputMap.action_add_event("cycle_secondary", ev_q)
+	InputDefaults.ensure_actions() # Varsayılan eylemler: scripts/components/input_defaults.gd
 
 func _emit_weapon_state() -> void:
 	weapon_state_changed.emit(has_sword, is_armed)
@@ -820,36 +702,26 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not can_move:
 		return
 
-	# [1] Tuşu / Gamepad L3 (Left Stick): Kılıç Çekme / Kınına Sokma (Draw / Sheathe Toggle)
-	if (InputMap.has_action("toggle_weapon") and event.is_action_pressed("toggle_weapon")) \
-			or (event is InputEventKey and event.pressed and not event.echo and (event.keycode == KEY_1 or event.keycode == KEY_KP_1)) \
-			or (event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_LEFT_STICK):
+	# Aşağıdaki girdiler yalnızca InputMap eylemlerinden okunur (Story 2D-116): yeniden atanan
+	# tuş çalışır, eski tuş etkisini yitirir. Varsayılanlar: [1] kılıç, [3] kalkan, [G] bırak, [F] fırlat, [Q] değiştir.
+	if event.is_action_pressed("toggle_weapon"):
 		toggle_weapon_draw()
 		return
 
-	# [3] Tuşu: Kalkanı Eline Alma / İndirme (Shield Equip / Stow Toggle)
-	if event.is_action_pressed("toggle_shield") or (event is InputEventKey and event.pressed and not event.echo and (event.keycode == KEY_3 or event.keycode == KEY_KP_3)):
+	if event.is_action_pressed("toggle_shield"):
 		toggle_shield_in_hand()
 		return
 
-	# [G] Tuşu: Kılıcı Atma / Fırlatma
-	var is_g_pressed = false
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_G:
-		is_g_pressed = true
-	elif event.is_action_pressed("drop_item"):
-		is_g_pressed = true
-
-	if is_g_pressed:
+	if event.is_action_pressed("drop_item"):
 		drop_sword()
 		return
 
-	# [F] Tuşu: İkincil Fırlatılabilir Eşyayı At (Story 2D-130)
-	if event.is_action_pressed("throw_secondary") or (event is InputEventKey and event.pressed and not event.echo and (event.keycode == KEY_F or event.physical_keycode == KEY_F)):
+	# İkincil Fırlatılabilir Eşyayı At / Değiştir (Story 2D-130)
+	if event.is_action_pressed("throw_secondary"):
 		throw_secondary()
 		return
 
-	# [Q] Tuşu: İkincil Eşya Değiştir (Story 2D-130)
-	if event.is_action_pressed("cycle_secondary") or (event is InputEventKey and event.pressed and not event.echo and (event.keycode == KEY_Q or event.physical_keycode == KEY_Q)):
+	if event.is_action_pressed("cycle_secondary"):
 		cycle_secondary(1)
 		return
 
@@ -867,10 +739,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	# Saldırı Girdileri (Kılıç varsa ve savunmada/isyanda DEĞİLKEN)
 	if has_sword and not is_rebelling and _can(Act.ATTACK):
-		# Sol Tık / J: Hafif Saldırı / Kombo / Eğilerek Saldırı
-		if (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) \
-				or (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_J) \
-				or event.is_action_pressed("attack_light"):
+		# Hafif Saldırı / Kombo / Eğilerek Saldırı (varsayılan: Sol Tık / J)
+		if event.is_action_pressed("attack_light"):
 			if not is_armed:
 				is_armed = true
 				_emit_weapon_state()
@@ -888,12 +758,10 @@ func _unhandled_input(event: InputEvent) -> void:
 					perform_light_attack()
 			return
 
-		# Sağ Tık / K: Güçlü Saldırı
-		if (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT) \
-				or (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_K) \
-				or event.is_action_pressed("attack_heavy"):
-			# Elde kalkan varken sağ tık savunma (kalkan) içindir; ağır saldırı yapılmaz
-			if is_holding_shield and (event is InputEventMouseButton or not (event is InputEventKey and event.keycode == KEY_K)):
+		# Güçlü Saldırı (varsayılan: Sağ Tık / K)
+		if event.is_action_pressed("attack_heavy"):
+			# Elde kalkan varken savunma girdisi (varsayılan: Sağ Tık) kalkan içindir; ağır saldırı yapılmaz
+			if is_holding_shield and event.is_action("block"):
 				return
 			if not is_armed:
 				is_armed = true
@@ -930,7 +798,10 @@ func toggle_shield_in_hand() -> void:
 	var parent_scene: Node = get_parent()
 	if parent_scene:
 		var label: Label = Label.new()
-		label.text = "🛡️ KALKAN ELDE (Sağ Tık: Savun)" if is_holding_shield else "⚔️ KALKAN İNDİRİLDİ (Sağ Tık: Ağır Saldırı)"
+		var remap: Node = get_node_or_null("/root/InputRemap")
+		var block_key: String = remap.get_label("block") if remap else "Sağ Tık"
+		var heavy_key: String = remap.get_label("attack_heavy") if remap else "Sağ Tık"
+		label.text = ("🛡️ KALKAN ELDE (%s: Savun)" % block_key) if is_holding_shield else ("⚔️ KALKAN İNDİRİLDİ (%s: Ağır Saldırı)" % heavy_key)
 		label.add_theme_color_override("font_color", Color(0.3, 0.9, 1.0, 1.0) if is_holding_shield else Color(1.0, 0.8, 0.3, 1.0))
 		label.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.1, 1.0))
 		label.add_theme_constant_override("outline_size", 4)

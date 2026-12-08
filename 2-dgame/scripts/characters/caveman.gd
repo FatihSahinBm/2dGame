@@ -119,7 +119,7 @@ func _enter_enemy_mode(show_roar: bool = true) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if mode != Mode.NPC or not _player_in_interact_range or current_state == State.DEAD:
 		return
-	if event.is_action_pressed("interact") or (event is InputEventKey and event.pressed and event.keycode == KEY_E):
+	if event.is_action_pressed("interact"):
 		start_interaction()
 
 

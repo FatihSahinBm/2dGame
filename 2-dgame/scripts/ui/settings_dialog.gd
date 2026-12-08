@@ -7,6 +7,7 @@ signal closed()
 
 const ComfortSettingsRows = preload("res://scripts/ui/comfort_settings_rows.gd")
 const DisplaySettingsRows = preload("res://scripts/ui/display_settings_rows.gd")
+const KeybindDialog = preload("res://scripts/ui/keybind_dialog.gd")
 
 @onready var title_label: Label = find_child("TitleLabel", true, false) as Label
 @onready var language_label: Label = find_child("LanguageLabel", true, false) as Label
@@ -55,6 +56,9 @@ func _ready() -> void:
 	# Diyalog metni boyutu / basılı tutarak saldırı / renk yardımı satırları (Story 2D-118)
 	if reduce_flash_check and reduce_flash_check.get_parent() is GridContainer:
 		ComfortSettingsRows.attach(self, reduce_flash_check.get_parent() as GridContainer, reduce_flash_check)
+	# Tuş atamaları satırı ve paneli (Story 2D-116)
+	if controller_info_value and controller_info_value.get_parent() is GridContainer:
+		KeybindDialog.attach(self, controller_info_value.get_parent() as GridContainer, controller_info_value)
 	if not _signals_connected:
 		_setup_signals()
 		_signals_connected = true

@@ -181,7 +181,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	# Reddedildiyse ve oyuncu [E] basıp tekrar konuşmak isterse
-	if _archer_quest_state == "DECLINED" and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
+	if _archer_quest_state == "DECLINED" and event.is_action_pressed("interact"):
 		var dist: float = player.global_position.distance_to(kemankes.global_position)
 		if dist < 80.0:
 			get_viewport().set_input_as_handled()

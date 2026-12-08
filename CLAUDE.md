@@ -66,6 +66,7 @@ Other entry points:
 | `CameraManager` | Prioritised screen shake, boss-arena camera bounds/zoom. |
 | `AudioManager` | Bus setup, keyed SFX registry, positional audio, adaptive music state machine (exploration / combat / boss phases), ambience. |
 | `InputControllerManager` | Gamepad detection, keyboard↔controller prompt glyphs, rumble. |
+| `InputRemap` | Key/controller rebinding: the editable action list, conflict rules, reset to defaults, persistence (`input_bindings` in `game_settings.json`), and rewriting key hints for rebound actions. UI is `scripts/ui/keybind_dialog.gd`, opened from the settings dialog. |
 | `WeatherManager` | Weather effects. |
 
 Several managers persist their own keys into the shared `user://game_settings.json` by read-merge-write; follow that pattern rather than overwriting the file.
@@ -77,6 +78,8 @@ Several managers persist their own keys into the shared `user://game_settings.js
 `scripts/player.gd` (`class_name Player`) is the full controller: movement, dash/slide/roll, wall jump, combo attacks, shield/parry, throwables, sword overlay. `scripts/combat/combat_test_player.gd` extends it with the chapter-2 mechanics (sword rebellion, heal, blood-mist dash).
 
 The `is_*` flags on the player stay the source of truth (other scripts read and write them), but nothing should start an action by checking them directly. `scripts/components/player_state_machine.gd` resolves the flags into one `State`, holds the lock table (`ALLOWED`: which actions may start in which state), clears conflicting flags on hurt/death and force-ends timed states that overrun. New player actions ask `_can(Act.X)` and add a row to that table. Movement intents are read in `scripts/components/player_input.gd` so keyboard, mouse and controller go through the same rules — don't poll `Input` for movement elsewhere. Tests: `verify_player_state_machine.gd`, `verify_player_input_parity.gd` (shared rig in `tests/player_test_rig.gd`).
+
+Gameplay input is read **only through `InputMap` actions** — no `KEY_*` / mouse-button checks in gameplay code, or a rebound key keeps its old effect. A new rebindable action needs: a default in `project.godot` (or `scripts/components/input_defaults.gd` for runtime-created ones such as `roll` and `block`), an entry in `InputRemap.EDITABLE`, and an `ACTION_<NAME>` translation. Key hints shown to the player should go through `InputControllerManager.format_prompt()` / `get_action_prompt()`, which pick up rebinds. Test: `verify_input_remap.gd`.
 
 Despite the name, **`scenes/combat/test_player.tscn` is the production player** — every level instances it as a node named `CombatPlayer`. `scenes/player.tscn` is only used by `main.tscn` and some verify scripts.
 

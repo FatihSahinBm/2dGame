@@ -64,7 +64,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not player_in_range or not interaction_enabled:
 		return
 	var pressed: bool = InputMap.has_action("interact") and event.is_action_pressed("interact")
-	if pressed or (event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo and (event as InputEventKey).keycode == KEY_E):
+	if pressed:
 		get_viewport().set_input_as_handled()
 		interact()
 

@@ -2942,5 +2942,197 @@
 	"PROMPT_FUT_BEACON_REST": {
 		"tr": "[E] İşarette dinlen",
 		"en": "[E] Rest at the beacon"
+	},
+	"KEYBIND_ROW_LABEL": {
+		"tr": "Tuş Atamaları:",
+		"en": "Key Bindings:"
+	},
+	"KEYBIND_OPEN": {
+		"tr": "Düzenle",
+		"en": "Edit"
+	},
+	"KEYBIND_TITLE": {
+		"tr": "TUŞ ATAMALARI",
+		"en": "KEY BINDINGS"
+	},
+	"KEYBIND_HINT": {
+		"tr": "Değiştirmek için bir girdiye tıkla, sonra yeni girdiye bas.",
+		"en": "Select a binding, then press the new input."
+	},
+	"KEYBIND_COL_ACTION": {
+		"tr": "Eylem",
+		"en": "Action"
+	},
+	"KEYBIND_COL_KBM": {
+		"tr": "Klavye / Fare",
+		"en": "Keyboard / Mouse"
+	},
+	"KEYBIND_COL_PAD": {
+		"tr": "Kontrolcü",
+		"en": "Controller"
+	},
+	"KEYBIND_LISTENING": {
+		"tr": "Yeni girdiye bas… (ESC / START: iptal)",
+		"en": "Press new input… (ESC / START: cancel)"
+	},
+	"KEYBIND_RESET": {
+		"tr": "Varsayılana Dön",
+		"en": "Reset to Defaults"
+	},
+	"KEYBIND_MSG_OK": {
+		"tr": "%s artık «%s» ile yapılıyor.",
+		"en": "%s is now bound to «%s»."
+	},
+	"KEYBIND_MSG_TAKEN": {
+		"tr": "«%s» şu eylemlerden alındı: %s.",
+		"en": "«%s» was removed from: %s."
+	},
+	"KEYBIND_MSG_SWAPPED": {
+		"tr": "Girdisiz kalmaması için %s eylemine «%s» verildi.",
+		"en": "To keep it reachable, %s now uses «%s»."
+	},
+	"KEYBIND_MSG_SHARED": {
+		"tr": "Dikkat: «%s» aynı zamanda %s kısayolu.",
+		"en": "Note: «%s» is also the shortcut for %s."
+	},
+	"KEYBIND_MSG_RESERVED": {
+		"tr": "«%s» duraklatma için ayrılmış, atanamaz. Başka bir girdi dene.",
+		"en": "«%s» is reserved for pause and cannot be assigned. Try another input."
+	},
+	"KEYBIND_MSG_WOULD_UNBIND": {
+		"tr": "«%s», %s eyleminin tek girdisi. Önce o eyleme başka bir girdi ata.",
+		"en": "«%s» is the only input for %s. Assign that action another input first."
+	},
+	"KEYBIND_MSG_WRONG_DEVICE_KBM": {
+		"tr": "Bu sütun klavye veya fare girdisi bekliyor.",
+		"en": "This column expects a keyboard or mouse input."
+	},
+	"KEYBIND_MSG_WRONG_DEVICE_PAD": {
+		"tr": "Bu sütun kontrolcü girdisi bekliyor.",
+		"en": "This column expects a controller input."
+	},
+	"KEYBIND_MSG_RESET": {
+		"tr": "Tüm atamalar varsayılana döndürüldü.",
+		"en": "All bindings were reset to defaults."
+	},
+	"KEYBIND_MSG_CANCELLED": {
+		"tr": "Atama iptal edildi.",
+		"en": "Binding cancelled."
+	},
+	"KEYBIND_MOUSE_LEFT": {
+		"tr": "Sol Tık",
+		"en": "Left Click"
+	},
+	"KEYBIND_MOUSE_RIGHT": {
+		"tr": "Sağ Tık",
+		"en": "Right Click"
+	},
+	"KEYBIND_MOUSE_MIDDLE": {
+		"tr": "Orta Tık",
+		"en": "Middle Click"
+	},
+	"KEYBIND_MOUSE_OTHER": {
+		"tr": "Fare %d",
+		"en": "Mouse %d"
+	},
+	"KEYBIND_STICK_LEFT": {
+		"tr": "Sol Çubuk",
+		"en": "Left Stick"
+	},
+	"KEYBIND_STICK_RIGHT": {
+		"tr": "Sağ Çubuk",
+		"en": "Right Stick"
+	},
+	"ACTION_MOVE_LEFT": {
+		"tr": "Sola Git",
+		"en": "Move Left"
+	},
+	"ACTION_MOVE_RIGHT": {
+		"tr": "Sağa Git",
+		"en": "Move Right"
+	},
+	"ACTION_MOVE_DOWN": {
+		"tr": "Aşağı / Platformdan İn",
+		"en": "Down / Drop Through"
+	},
+	"ACTION_JUMP": {
+		"tr": "Zıpla",
+		"en": "Jump"
+	},
+	"ACTION_DASH": {
+		"tr": "Atıl (Dash)",
+		"en": "Dash"
+	},
+	"ACTION_ROLL": {
+		"tr": "Takla",
+		"en": "Dodge Roll"
+	},
+	"ACTION_CROUCH": {
+		"tr": "Eğil / Kay",
+		"en": "Crouch / Slide"
+	},
+	"ACTION_ATTACK_LIGHT": {
+		"tr": "Hafif Saldırı",
+		"en": "Light Attack"
+	},
+	"ACTION_ATTACK_HEAVY": {
+		"tr": "Ağır Saldırı",
+		"en": "Heavy Attack"
+	},
+	"ACTION_BLOCK": {
+		"tr": "Savun (kalkan eldeyken)",
+		"en": "Block (shield in hand)"
+	},
+	"ACTION_TOGGLE_SHIELD": {
+		"tr": "Kalkanı Al / İndir",
+		"en": "Equip / Stow Shield"
+	},
+	"ACTION_TOGGLE_WEAPON": {
+		"tr": "Kılıcı Çek / Kınına Sok",
+		"en": "Draw / Sheathe Sword"
+	},
+	"ACTION_INTERACT": {
+		"tr": "Etkileşim",
+		"en": "Interact"
+	},
+	"ACTION_THROW_SECONDARY": {
+		"tr": "Eşya Fırlat",
+		"en": "Throw Item"
+	},
+	"ACTION_CYCLE_SECONDARY": {
+		"tr": "Eşya Değiştir",
+		"en": "Cycle Item"
+	},
+	"ACTION_USE_HEALTH_POTION": {
+		"tr": "Can İksiri",
+		"en": "Health Potion"
+	},
+	"ACTION_USE_MANA_POTION": {
+		"tr": "Mana İksiri",
+		"en": "Mana Potion"
+	},
+	"ACTION_DROP_ITEM": {
+		"tr": "Kılıcı Bırak",
+		"en": "Drop Sword"
+	},
+	"ACTION_PAUSE": {
+		"tr": "Duraklat",
+		"en": "Pause"
+	},
+	"ACTION_TOGGLE_INVENTORY": {
+		"tr": "Envanter",
+		"en": "Inventory"
+	},
+	"ACTION_TOGGLE_QUEST_LOG": {
+		"tr": "Görev Günlüğü",
+		"en": "Quest Log"
+	},
+	"ACTION_TOGGLE_CODEX": {
+		"tr": "Kodeks",
+		"en": "Codex"
+	},
+	"ACTION_DIALOGUE_SKIP": {
+		"tr": "Diyalog Atla",
+		"en": "Skip Dialogue"
 	}
 }

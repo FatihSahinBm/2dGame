@@ -244,6 +244,11 @@ func get_horizontal_axis() -> float:
 # Tuş İpucu ve Glif Çevirici (Prompt / Glyph Provider)
 # ---------------------------------------------------------------------------
 func get_action_prompt(action: String) -> String:
+	# Yeniden atanmış eylemde güncel girdi gösterilir (Story 2D-116)
+	var remap: Node = get_node_or_null("/root/InputRemap")
+	var device_class: String = "kbm" if current_scheme == InputScheme.KEYBOARD_MOUSE else "pad"
+	if remap and remap.is_customized(action, device_class):
+		return "[%s]" % remap.get_label(action, device_class, current_gamepad_type)
 	if current_scheme == InputScheme.KEYBOARD_MOUSE:
 		match action:
 			"interact": return "[E]"
@@ -290,9 +295,13 @@ func get_action_prompt(action: String) -> String:
 
 ## Verilen metin içerisindeki klavye ipuçlarını otomatik olarak aktif kontrolcüye uyarlar
 func format_prompt(text: String) -> String:
+	# Önce yeniden atanmış eylemlerin kalıpları güncel girdiyle değiştirilir (Story 2D-116)
+	var remap: Node = get_node_or_null("/root/InputRemap")
+	if remap:
+		text = remap.rewrite_prompt(text, "kbm" if current_scheme == InputScheme.KEYBOARD_MOUSE else "pad", current_gamepad_type)
 	if current_scheme == InputScheme.KEYBOARD_MOUSE:
 		return text
-		
+
 	var is_ps := (current_gamepad_type == GamepadType.PLAYSTATION)
 	var formatted := text
 	if is_ps:

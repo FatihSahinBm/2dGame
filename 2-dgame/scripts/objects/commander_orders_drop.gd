@@ -88,7 +88,7 @@ func _on_body_exited(body: Node2D) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if _is_collected or not _player_nearby:
 		return
-	if event.is_action_pressed("interact") or (event is InputEventKey and event.pressed and event.keycode == KEY_E):
+	if event.is_action_pressed("interact"):
 		get_viewport().set_input_as_handled()
 		_collect()
 

@@ -68,7 +68,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not is_active or is_delivered or is_destroyed:
 		return
 
-	if event.is_action_pressed("interact") or (event is InputEventKey and event.pressed and event.keycode == KEY_E):
+	if event.is_action_pressed("interact"):
 		if _player_nearby:
 			_is_being_pushed = not _is_being_pushed
 			if _is_being_pushed:
@@ -104,7 +104,7 @@ func _process_movement(delta: float) -> void:
 
 	if player_node and is_instance_valid(player_node):
 		var touching_cart: bool = (player_node.global_position.x < global_position.x and absf(player_node.global_position.x - global_position.x) < 70.0)
-		var player_moving_right: bool = (player_node.velocity.x > 10.0 or Input.is_action_pressed("move_right") or Input.is_key_pressed(KEY_D))
+		var player_moving_right: bool = (player_node.velocity.x > 10.0 or Input.is_action_pressed("move_right"))
 		player_pushing = touching_cart and (player_moving_right or _is_being_pushed)
 
 	if player_pushing:

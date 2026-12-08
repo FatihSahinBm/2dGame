@@ -80,13 +80,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not _target_body or pickup_cooldown > 0.0:
 		return
 
-	var is_e_pressed = false
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
-		is_e_pressed = true
-	elif event.is_action_pressed("interact"):
-		is_e_pressed = true
-
-	if is_e_pressed:
+	if event.is_action_pressed("interact"):
 		_try_pickup()
 
 func _try_pickup() -> void:

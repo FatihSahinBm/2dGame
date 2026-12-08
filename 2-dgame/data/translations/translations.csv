@@ -737,3 +737,51 @@ PROMPT_FUT_SCAN,[E] Şemayı tara,[E] Scan the schematic
 PROMPT_FUT_SEAL_DOOR,[E] Kalp Rezonansı ile mührü çöz,[E] Unseal with Heart Resonance
 PROMPT_FUT_BEACON_ACTIVATE,[E] Kontrol işaretini etkinleştir,[E] Activate the checkpoint beacon
 PROMPT_FUT_BEACON_REST,[E] İşarette dinlen,[E] Rest at the beacon
+KEYBIND_ROW_LABEL,Tuş Atamaları:,Key Bindings:
+KEYBIND_OPEN,Düzenle,Edit
+KEYBIND_TITLE,TUŞ ATAMALARI,KEY BINDINGS
+KEYBIND_HINT,"Değiştirmek için bir girdiye tıkla, sonra yeni girdiye bas.","Select a binding, then press the new input."
+KEYBIND_COL_ACTION,Eylem,Action
+KEYBIND_COL_KBM,Klavye / Fare,Keyboard / Mouse
+KEYBIND_COL_PAD,Kontrolcü,Controller
+KEYBIND_LISTENING,Yeni girdiye bas… (ESC / START: iptal),Press new input… (ESC / START: cancel)
+KEYBIND_RESET,Varsayılana Dön,Reset to Defaults
+KEYBIND_MSG_OK,%s artık «%s» ile yapılıyor.,%s is now bound to «%s».
+KEYBIND_MSG_TAKEN,«%s» şu eylemlerden alındı: %s.,«%s» was removed from: %s.
+KEYBIND_MSG_SWAPPED,Girdisiz kalmaması için %s eylemine «%s» verildi.,"To keep it reachable, %s now uses «%s»."
+KEYBIND_MSG_SHARED,Dikkat: «%s» aynı zamanda %s kısayolu.,Note: «%s» is also the shortcut for %s.
+KEYBIND_MSG_RESERVED,"«%s» duraklatma için ayrılmış, atanamaz. Başka bir girdi dene.",«%s» is reserved for pause and cannot be assigned. Try another input.
+KEYBIND_MSG_WOULD_UNBIND,"«%s», %s eyleminin tek girdisi. Önce o eyleme başka bir girdi ata.",«%s» is the only input for %s. Assign that action another input first.
+KEYBIND_MSG_WRONG_DEVICE_KBM,Bu sütun klavye veya fare girdisi bekliyor.,This column expects a keyboard or mouse input.
+KEYBIND_MSG_WRONG_DEVICE_PAD,Bu sütun kontrolcü girdisi bekliyor.,This column expects a controller input.
+KEYBIND_MSG_RESET,Tüm atamalar varsayılana döndürüldü.,All bindings were reset to defaults.
+KEYBIND_MSG_CANCELLED,Atama iptal edildi.,Binding cancelled.
+KEYBIND_MOUSE_LEFT,Sol Tık,Left Click
+KEYBIND_MOUSE_RIGHT,Sağ Tık,Right Click
+KEYBIND_MOUSE_MIDDLE,Orta Tık,Middle Click
+KEYBIND_MOUSE_OTHER,Fare %d,Mouse %d
+KEYBIND_STICK_LEFT,Sol Çubuk,Left Stick
+KEYBIND_STICK_RIGHT,Sağ Çubuk,Right Stick
+ACTION_MOVE_LEFT,Sola Git,Move Left
+ACTION_MOVE_RIGHT,Sağa Git,Move Right
+ACTION_MOVE_DOWN,Aşağı / Platformdan İn,Down / Drop Through
+ACTION_JUMP,Zıpla,Jump
+ACTION_DASH,Atıl (Dash),Dash
+ACTION_ROLL,Takla,Dodge Roll
+ACTION_CROUCH,Eğil / Kay,Crouch / Slide
+ACTION_ATTACK_LIGHT,Hafif Saldırı,Light Attack
+ACTION_ATTACK_HEAVY,Ağır Saldırı,Heavy Attack
+ACTION_BLOCK,Savun (kalkan eldeyken),Block (shield in hand)
+ACTION_TOGGLE_SHIELD,Kalkanı Al / İndir,Equip / Stow Shield
+ACTION_TOGGLE_WEAPON,Kılıcı Çek / Kınına Sok,Draw / Sheathe Sword
+ACTION_INTERACT,Etkileşim,Interact
+ACTION_THROW_SECONDARY,Eşya Fırlat,Throw Item
+ACTION_CYCLE_SECONDARY,Eşya Değiştir,Cycle Item
+ACTION_USE_HEALTH_POTION,Can İksiri,Health Potion
+ACTION_USE_MANA_POTION,Mana İksiri,Mana Potion
+ACTION_DROP_ITEM,Kılıcı Bırak,Drop Sword
+ACTION_PAUSE,Duraklat,Pause
+ACTION_TOGGLE_INVENTORY,Envanter,Inventory
+ACTION_TOGGLE_QUEST_LOG,Görev Günlüğü,Quest Log
+ACTION_TOGGLE_CODEX,Kodeks,Codex
+ACTION_DIALOGUE_SKIP,Diyalog Atla,Skip Dialogue

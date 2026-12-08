@@ -60,7 +60,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not _player_nearby or _dialogue_done:
 		return
 
-	if event.is_action_pressed("interact") or (event is InputEventKey and event.pressed and event.keycode == KEY_E):
+	if event.is_action_pressed("interact"):
 		start_conversation()
 
 

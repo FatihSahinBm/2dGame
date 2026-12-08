@@ -72,7 +72,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not _player_nearby or pickup_cooldown > 0.0:
 		return
 
-	if event.is_action_pressed("interact") or (event is InputEventKey and event.pressed and event.keycode == KEY_E):
+	if event.is_action_pressed("interact"):
 		_try_pickup()
 
 func _try_pickup() -> void:

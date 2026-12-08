@@ -61,7 +61,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_examined or not _player_nearby:
 		return
 
-	if event.is_action_pressed("interact") or (event is InputEventKey and event.pressed and event.keycode == KEY_E):
+	if event.is_action_pressed("interact"):
 		examine_relief()
 
 

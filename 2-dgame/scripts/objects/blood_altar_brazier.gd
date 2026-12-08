@@ -40,7 +40,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if is_ignited or not prompt or not prompt.visible:
 		return
-	if event.is_action_pressed("interact") or (event is InputEventKey and event.pressed and event.keycode == KEY_E):
+	if event.is_action_pressed("interact"):
 		ignite_brazier()
 
 
