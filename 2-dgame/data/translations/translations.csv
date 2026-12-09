@@ -785,3 +785,13 @@ ACTION_TOGGLE_INVENTORY,Envanter,Inventory
 ACTION_TOGGLE_QUEST_LOG,Görev Günlüğü,Quest Log
 ACTION_TOGGLE_CODEX,Kodeks,Codex
 ACTION_DIALOGUE_SKIP,Diyalog Atla,Skip Dialogue
+CLOUD_CONFLICT_TITLE,"Yuva %d: Kayıt Çakışması","Slot %d: Save Conflict"
+CLOUD_CONFLICT_DIFFERENT,"Bu yuvanın Steam Bulut'taki sürümü, bu cihazda en son kaydedilenden farklı. Hangisiyle devam etmek istersin?","The Steam Cloud version of this slot differs from the one last saved on this device. Which one do you want to continue with?"
+CLOUD_CONFLICT_DELETED,"Bu yuva başka bir cihazda silinmiş ve Steam Bulut'tan kaldırılmış, ama bu cihazda hâlâ bir kaydı var. Hangisiyle devam etmek istersin?","This slot was deleted on another device and removed from Steam Cloud, but this device still has a save for it. Which one do you want to keep?"
+CLOUD_CONFLICT_DEVICE_LINE,"Bu cihaz: %s","This device: %s"
+CLOUD_CONFLICT_CLOUD_LINE,"Steam Bulut: %s","Steam Cloud: %s"
+CLOUD_CONFLICT_NO_SAVE,"kayıt yok","no save"
+CLOUD_CONFLICT_UNREADABLE,"okunamıyor (bozuk dosya)","unreadable (damaged file)"
+CLOUD_CONFLICT_SAFE_NOTE,"Seçmediğin sürüm silinmez, bu cihazda ayrı bir dosyada saklanır.","The version you don't pick is not deleted; it is kept in a separate file on this device."
+CLOUD_CONFLICT_KEEP_DEVICE,"Bu Cihazdakini Kullan","Use This Device's"
+CLOUD_CONFLICT_KEEP_CLOUD,"Buluttakini Kullan","Use Cloud's"

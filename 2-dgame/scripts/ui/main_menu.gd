@@ -22,12 +22,14 @@ extends Control
 const SAVE_SLOT_COUNT: int = 3
 const WorldObjectState = preload("res://scripts/components/world_object_state.gd")
 const NEW_GAME_START_SCENE: String = "res://scenes/levels/stone_age/stage_1_prehistoric_valley.tscn"
+const CloudConflictPrompt = preload("res://scripts/ui/cloud_conflict_prompt.gd")
 
 var _buttons: Array[Button] = []
 var _target_mouse_offset: Vector2 = Vector2.ZERO
 
 
 var _signals_connected: bool = false
+var _cloud_prompt: Node = null
 
 
 func _ready() -> void:
@@ -47,6 +49,7 @@ func _ready() -> void:
 	_setup_focus_chain()
 	_update_continue_state()
 	_start_menu_audio()
+	_show_cloud_conflicts()
 
 
 func _resolve_nodes() -> void:
@@ -188,8 +191,19 @@ func _on_button_hovered(btn: Button) -> void:
 		btn.grab_focus()
 
 
+## 2D-108: Steam Bulut ile bu cihaz arasında kayıt çakışması varsa oyuncuya sorar
+func _show_cloud_conflicts() -> void:
+	_cloud_prompt = CloudConflictPrompt.new()
+	add_child(_cloud_prompt)
+	_cloud_prompt.finished.connect(_update_continue_state)
+	if not _cloud_prompt.start(_get_autoload("SaveManager"), get_node_or_null("UI")):
+		_cloud_prompt.queue_free()
+		_cloud_prompt = null
+
+
 func _is_any_modal_open() -> bool:
-	return (confirm_dialog and confirm_dialog.visible) or \
+	return (_cloud_prompt != null and is_instance_valid(_cloud_prompt) and _cloud_prompt.is_open()) or \
+		(confirm_dialog and confirm_dialog.visible) or \
 		(chapter_dialog and chapter_dialog.visible) or \
 		(settings_dialog and settings_dialog.visible)
 

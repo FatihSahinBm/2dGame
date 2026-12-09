@@ -78,6 +78,8 @@ depoya konmamalıdır.
 - **Diğer servisler:** Steam API nesnesine yalnızca `SteamService.get_api()` ile (Steam hazırken) erişilir;
   `shutting_down` sinyali Steam kapatılmadan hemen önce yayılır. Başarım ve istatistikler:
   `docs/steam_basarimlari.md`.
+- **Kayıtlar (Steam Cloud):** Auto-Cloud ile eşitlenir; panel ayarları ve çakışma kuralı:
+  `docs/steam_cloud.md`.
 
 ## Kullanılan API (4.24'e karşı doğrulandı)
 

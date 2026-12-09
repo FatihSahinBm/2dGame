@@ -20,6 +20,8 @@ const DEFAULT_SLOT: int = 1
 const MAX_SLOTS: int = 3
 const INTEGRITY_SALT: String = "ChronosBlade_2DGame_SecuredState_v2"
 const DEFAULT_START_SCENE: String = "res://scenes/levels/stone_age/stage_1_prehistoric_valley.tscn"
+## Steam Auto-Cloud çakışma koruması (2D-108): docs/steam_cloud.md
+const CloudSaveGuard = preload("res://scripts/components/cloud_save_guard.gd")
 
 # Bellekte tutulan geçici durum (Seviye yüklendiğinde oyuncuya/HUD'a aktarılır)
 var cached_player_stats: Dictionary = {}
@@ -34,11 +36,16 @@ var _last_scene_path: String = ""
 
 
 var _last_read_error: String = ""
+var cloud_guard: CloudSaveGuard = CloudSaveGuard.new()
+## _ready içinde açılır; başsız çalışmada (testler) ve ağaca eklenmemiş örneklerde kapalı kalır
+var cloud_guard_enabled: bool = false
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	load_settings()
+	cloud_guard_enabled = DisplayServer.get_name() != "headless"
+	check_cloud_saves()
 
 
 func _on_scene_changed(new_scene_path: String) -> void:
@@ -499,6 +506,9 @@ func save_game(slot: int = DEFAULT_SLOT) -> bool:
 		"fatih_audience_completed": fatih_done
 	}
 
+	# Bulut eşitlemesi için: saat diliminden bağımsız zaman ve soy kaydı (çakışma tespiti)
+	save_data["saved_at_unix"] = int(Time.get_unix_time_from_system())
+	save_data.merge(cloud_guard.next_lineage(_get_save_path(slot)), true)
 	save_data["checksum"] = _calculate_checksum(_json_round_trip(save_data))
 
 	var temp_path: String = _get_temp_path(slot)
@@ -535,6 +545,8 @@ func save_game(slot: int = DEFAULT_SLOT) -> bool:
 		return false
 	final_file.store_string(json_str)
 	final_file.close()
+	if cloud_guard_enabled:
+		_log_cloud_error(cloud_guard.record_device_copy(slot, json_str))
 
 	# Geçici dosyayı temizle
 	if FileAccess.file_exists(temp_path):
@@ -664,6 +676,8 @@ func load_game(slot: int = DEFAULT_SLOT) -> bool:
 			recovered_from_backup = true
 			_log_event("Yedek kayıt başarıyla okundu! Ana kayıt otomatik restore ediliyor...")
 			DirAccess.copy_absolute(backup_path, primary_path)
+			if cloud_guard_enabled:
+				_log_cloud_error(cloud_guard.record_device_copy(slot, FileAccess.get_file_as_string(primary_path)))
 			save_corrupted_recovered.emit(slot, true)
 
 	# 3. İkisi de başarısızsa hata bildir ve güvenli varsayılan değerlerle çöküşü önle
@@ -864,6 +878,7 @@ func delete_save(slot: int = DEFAULT_SLOT) -> bool:
 		DirAccess.remove_absolute(temp)
 
 	if success:
+		cloud_guard.remove_device_copy(slot) # oyuncunun kendi silmesi: çakışma sayılmaz
 		_log_event("Yuva %d kaydı ve yedekleri silindi." % slot)
 		save_deleted.emit(slot)
 	return success
@@ -912,6 +927,35 @@ func is_chapter_unlocked(chapter_index: int) -> bool:
 		if chapter_index == 5 and str(info.get("current_stage_path", "")).contains("/future/"):
 			return true
 	return false
+
+
+## Açılışta yuvaları cihaz kopyalarıyla karşılaştırır (Steam Auto-Cloud indirmesinden sonra)
+func check_cloud_saves() -> Array[Dictionary]:
+	if not cloud_guard_enabled:
+		return []
+	var found: Array[Dictionary] = cloud_guard.check_all(_get_save_path, MAX_SLOTS)
+	for conflict: Dictionary in found:
+		_log_event("Yuva %d: bulut ile bu cihaz arasında kayıt çakışması (%s); iki sürüm de korunuyor." % [conflict["slot"], conflict["state"]], false, true)
+	return found
+
+
+## Oyuncunun seçmesi gereken bulut çakışmaları
+func get_cloud_conflicts() -> Array[Dictionary]:
+	return cloud_guard.conflicts.duplicate(true)
+
+
+## keep_device: bu cihazdaki sürüm kullanılır; değilse buluttaki. Seçilmeyen sürüm silinmez.
+func resolve_cloud_conflict(slot: int, keep_device: bool) -> bool:
+	var error: String = cloud_guard.resolve(slot, _get_save_path(slot), keep_device)
+	_log_cloud_error(error)
+	if error.is_empty():
+		_log_event("Yuva %d çakışması çözüldü: %s sürümü kullanılıyor." % [slot, "bu cihazdaki" if keep_device else "buluttaki"])
+	return error.is_empty()
+
+
+func _log_cloud_error(error: String) -> void:
+	if not error.is_empty():
+		_log_event("Bulut koruması: " + error, true)
 
 
 func _get_save_path(slot: int) -> String:

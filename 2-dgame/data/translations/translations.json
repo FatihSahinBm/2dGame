@@ -3134,5 +3134,45 @@
 	"ACTION_DIALOGUE_SKIP": {
 		"tr": "Diyalog Atla",
 		"en": "Skip Dialogue"
+	},
+	"CLOUD_CONFLICT_TITLE": {
+		"tr": "Yuva %d: Kayıt Çakışması",
+		"en": "Slot %d: Save Conflict"
+	},
+	"CLOUD_CONFLICT_DIFFERENT": {
+		"tr": "Bu yuvanın Steam Bulut'taki sürümü, bu cihazda en son kaydedilenden farklı. Hangisiyle devam etmek istersin?",
+		"en": "The Steam Cloud version of this slot differs from the one last saved on this device. Which one do you want to continue with?"
+	},
+	"CLOUD_CONFLICT_DELETED": {
+		"tr": "Bu yuva başka bir cihazda silinmiş ve Steam Bulut'tan kaldırılmış, ama bu cihazda hâlâ bir kaydı var. Hangisiyle devam etmek istersin?",
+		"en": "This slot was deleted on another device and removed from Steam Cloud, but this device still has a save for it. Which one do you want to keep?"
+	},
+	"CLOUD_CONFLICT_DEVICE_LINE": {
+		"tr": "Bu cihaz: %s",
+		"en": "This device: %s"
+	},
+	"CLOUD_CONFLICT_CLOUD_LINE": {
+		"tr": "Steam Bulut: %s",
+		"en": "Steam Cloud: %s"
+	},
+	"CLOUD_CONFLICT_NO_SAVE": {
+		"tr": "kayıt yok",
+		"en": "no save"
+	},
+	"CLOUD_CONFLICT_UNREADABLE": {
+		"tr": "okunamıyor (bozuk dosya)",
+		"en": "unreadable (damaged file)"
+	},
+	"CLOUD_CONFLICT_SAFE_NOTE": {
+		"tr": "Seçmediğin sürüm silinmez, bu cihazda ayrı bir dosyada saklanır.",
+		"en": "The version you don't pick is not deleted; it is kept in a separate file on this device."
+	},
+	"CLOUD_CONFLICT_KEEP_DEVICE": {
+		"tr": "Bu Cihazdakini Kullan",
+		"en": "Use This Device's"
+	},
+	"CLOUD_CONFLICT_KEEP_CLOUD": {
+		"tr": "Buluttakini Kullan",
+		"en": "Use Cloud's"
 	}
 }
