@@ -7,6 +7,8 @@ signal corruption_changed(new_score: int)
 signal ally_betrayed(soldier_type: String, is_drained: bool)
 signal ability_unlocked(ability_id: String)
 signal sword_rebellion_triggered()
+## Bölüm tamamlama, son kaydı, kalp parçası ve hikâye bayrağı değişince (başarımlar dinler)
+signal progress_changed(reason: String)
 
 # --- Oyun Sonu Kuralı (tek merkez) ---
 ## Yozlaşma 0–100 ölçeğindedir. Aşağıdaki eşiklerden HERHANGİ biri sağlanırsa son "god_king",
@@ -35,7 +37,10 @@ var corruption_score: int = 0:
 
 var allies_sacrificed_count: int = 0
 var allies_killed_count: int = 0
-var current_heart_pieces: int = 1 # 1. Parça (T-Rex) tamamlandı varsayılır
+var current_heart_pieces: int = 1: # 1. Parça (T-Rex) tamamlandı varsayılır
+	set(val):
+		current_heart_pieces = val
+		progress_changed.emit("heart_pieces")
 
 # --- Kazanılan Yetenekler ---
 var unlocked_abilities: Array[String] = []
@@ -45,7 +50,10 @@ var is_in_cinematic: bool = false
 
 # --- Bölüm 2 (Vlad) Görev & Hikaye Durumu ---
 var is_commander_alive: bool = true
-var is_commander_rescued: bool = false
+var is_commander_rescued: bool = false:
+	set(val):
+		is_commander_rescued = val
+		progress_changed.emit("commander_rescued")
 var has_commander_orders: bool = false
 var fatih_audience_completed: bool = false
 
@@ -70,6 +78,7 @@ func is_chapter_completed(chapter_id: String) -> bool:
 func complete_chapter(chapter_id: String) -> void:
 	if not completed_chapters.has(chapter_id):
 		completed_chapters.append(chapter_id)
+		progress_changed.emit("chapter_completed")
 
 
 ## Yozlaşma puanı ekler
@@ -124,6 +133,7 @@ func get_ending_alignment() -> String:
 func record_ending() -> String:
 	var alignment: String = get_ending_alignment()
 	persistent_events[ENDING_EVENT_KEY] = alignment
+	progress_changed.emit("ending_recorded")
 	return alignment
 
 

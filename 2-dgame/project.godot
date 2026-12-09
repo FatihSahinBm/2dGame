@@ -33,6 +33,7 @@ SaveManager="*res://scripts/autoloads/save_manager.gd"
 DisplaySettings="*res://scripts/autoloads/display_settings.gd"
 ComfortSettings="*res://scripts/autoloads/comfort_settings.gd"
 PlayStats="*res://scripts/autoloads/play_stats.gd"
+AchievementService="*res://scripts/autoloads/achievement_service.gd"
 SceneTransition="*res://scenes/ui/scene_transition.tscn"
 
 [display]

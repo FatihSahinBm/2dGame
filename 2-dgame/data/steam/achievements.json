@@ -1,0 +1,187 @@
+{
+	"_comment": "Tek esleme tablosu (2D-107). api_name degerleri Steamworks panelindeki API Name ile birebir ayni girilmelidir. Kurallar: docs/steam_basarimlari.md",
+	"version": 1,
+	"achievements": [
+		{
+			"api_name": "ACH_BOSS_TREX",
+			"hidden": false,
+			"name": "Kadim Avcı",
+			"name_en": "Ancient Hunter",
+			"desc": "T-Rex'i yen.",
+			"desc_en": "Defeat the T-Rex.",
+			"conditions": [{"type": "boss_defeated", "id": "trex"}]
+		},
+		{
+			"api_name": "ACH_CHAPTER_1",
+			"hidden": false,
+			"name": "İlkel Vadi",
+			"name_en": "Primeval Valley",
+			"desc": "Bölüm 1'i tamamla.",
+			"desc_en": "Complete Chapter 1.",
+			"conditions": [{"type": "chapter_completed", "id": "chapter_1"}]
+		},
+		{
+			"api_name": "ACH_COMMANDER_RESCUED",
+			"hidden": false,
+			"name": "Kimse Geride Kalmaz",
+			"name_en": "No One Left Behind",
+			"desc": "Pusudaki komutanı sağ kurtar.",
+			"desc_en": "Rescue the ambushed commander alive.",
+			"conditions": [{"type": "flag", "id": "commander_rescued"}]
+		},
+		{
+			"api_name": "ACH_BOSS_BLOOD_KNIGHT",
+			"hidden": false,
+			"name": "Köprünün Bekçisi",
+			"name_en": "Keeper of the Bridge",
+			"desc": "Eflak Kan Şövalyesi'ni yen.",
+			"desc_en": "Defeat the Wallachian Blood Knight.",
+			"conditions": [{"type": "boss_defeated", "id": "blood_knight"}]
+		},
+		{
+			"api_name": "ACH_BOSS_VLAD",
+			"hidden": false,
+			"name": "Kazıklı'nın Sonu",
+			"name_en": "The Impaler's End",
+			"desc": "Vlad'ı taht odasında yen.",
+			"desc_en": "Defeat Vlad in his throne room.",
+			"conditions": [{"type": "boss_defeated", "id": "vlad"}]
+		},
+		{
+			"api_name": "ACH_CHAPTER_2",
+			"hidden": false,
+			"name": "Kan Surları",
+			"name_en": "Walls of Blood",
+			"desc": "Bölüm 2'yi tamamla.",
+			"desc_en": "Complete Chapter 2.",
+			"conditions": [{"type": "chapter_completed", "id": "chapter_2"}]
+		},
+		{
+			"api_name": "ACH_BOSS_PHARAOH",
+			"hidden": false,
+			"name": "Güneş Tahtı",
+			"name_en": "The Sun Throne",
+			"desc": "Lanetli Firavun Kral'ı yen.",
+			"desc_en": "Defeat the Cursed Pharaoh King.",
+			"conditions": [{"type": "boss_defeated", "id": "pharaoh"}]
+		},
+		{
+			"api_name": "ACH_CHAPTER_3",
+			"hidden": false,
+			"name": "Lanetli Firavun",
+			"name_en": "The Cursed Pharaoh",
+			"desc": "Bölüm 3'ü tamamla.",
+			"desc_en": "Complete Chapter 3.",
+			"conditions": [{"type": "chapter_completed", "id": "chapter_3"}]
+		},
+		{
+			"api_name": "ACH_BOSS_BUTCHER",
+			"hidden": false,
+			"name": "Sığınaktaki Kasap",
+			"name_en": "Butcher in the Bunker",
+			"desc": "Cani Komutan'ı yen.",
+			"desc_en": "Defeat the Butcher Commander.",
+			"conditions": [{"type": "boss_defeated", "id": "butcher_commander"}]
+		},
+		{
+			"api_name": "ACH_CHAPTER_4",
+			"hidden": false,
+			"name": "Demir Kalp",
+			"name_en": "The Iron Heart",
+			"desc": "Bölüm 4'ü tamamla.",
+			"desc_en": "Complete Chapter 4.",
+			"conditions": [{"type": "chapter_completed", "id": "chapter_4"}]
+		},
+		{
+			"api_name": "ACH_BOSS_AI_LORD",
+			"hidden": true,
+			"name": "Makinedeki Hayalet",
+			"name_en": "Ghost in the Machine",
+			"desc": "AI Lord'u yen.",
+			"desc_en": "Defeat the AI Lord.",
+			"conditions": [{"type": "boss_defeated", "id": "ai_lord"}]
+		},
+		{
+			"api_name": "ACH_CHAPTER_5",
+			"hidden": true,
+			"name": "Kırık Kılıç",
+			"name_en": "The Shattered Sword",
+			"desc": "Bölüm 5'i tamamla.",
+			"desc_en": "Complete Chapter 5.",
+			"conditions": [{"type": "chapter_completed", "id": "chapter_5"}]
+		},
+		{
+			"api_name": "ACH_FIRST_SACRIFICE",
+			"hidden": true,
+			"name": "Kanla Ödenen",
+			"name_en": "Paid in Blood",
+			"desc": "Bir müttefikini kılıca kurban et.",
+			"desc_en": "Sacrifice an ally to the sword.",
+			"conditions": [{"type": "at_least", "stat": "allies_sacrificed", "value": 1}]
+		},
+		{
+			"api_name": "ACH_ENDING_REDEMPTION",
+			"hidden": true,
+			"name": "Kefaret",
+			"name_en": "Redemption",
+			"desc": "Oyunu Kefaret sonuyla bitir.",
+			"desc_en": "Finish the game with the Redemption ending.",
+			"conditions": [{"type": "chapter_completed", "id": "chapter_5"}, {"type": "ending", "id": "redemption"}]
+		},
+		{
+			"api_name": "ACH_ENDING_GOD_KING",
+			"hidden": true,
+			"name": "Tanrı-Kral",
+			"name_en": "God-King",
+			"desc": "Oyunu Tanrı-Kral sonuyla bitir.",
+			"desc_en": "Finish the game with the God-King ending.",
+			"conditions": [{"type": "chapter_completed", "id": "chapter_5"}, {"type": "ending", "id": "god_king"}]
+		},
+		{
+			"api_name": "ACH_UNTAINTED",
+			"hidden": false,
+			"name": "Lekesiz Ruh",
+			"name_en": "Untainted Soul",
+			"desc": "Oyunu hiç yozlaşmadan bitir.",
+			"desc_en": "Finish the game without any corruption.",
+			"conditions": [{"type": "chapter_completed", "id": "chapter_5"}, {"type": "at_most", "stat": "corruption", "value": 0}]
+		},
+		{
+			"api_name": "ACH_HEART_COMPLETE",
+			"hidden": false,
+			"name": "Kalbin Parçaları",
+			"name_en": "Pieces of the Heart",
+			"desc": "Kalbin beş parçasını da topla.",
+			"desc_en": "Collect all five heart pieces.",
+			"conditions": [{"type": "at_least", "stat": "heart_pieces", "value": 5}],
+			"progress": {"stat": "heart_pieces", "max": 5}
+		},
+		{
+			"api_name": "ACH_CODEX_HALF",
+			"hidden": false,
+			"name": "Meraklı Kâşif",
+			"name_en": "Curious Explorer",
+			"desc": "Kodeksin yarısını aç.",
+			"desc_en": "Unlock half of the codex.",
+			"conditions": [{"type": "at_least", "stat": "codex_percent", "value": 50}],
+			"progress": {"stat": "codex_percent", "max": 50, "step": 10}
+		},
+		{
+			"api_name": "ACH_CODEX_COMPLETE",
+			"hidden": false,
+			"name": "Zamanın Kâtibi",
+			"name_en": "Scribe of Time",
+			"desc": "Kodeksin tamamını aç.",
+			"desc_en": "Unlock the entire codex.",
+			"conditions": [{"type": "at_least", "stat": "codex_percent", "value": 100}],
+			"progress": {"stat": "codex_percent", "max": 100, "step": 10}
+		}
+	],
+	"stats": [
+		{"api_name": "STAT_BOSSES_DEFEATED", "source": "bosses_defeated"},
+		{"api_name": "STAT_CHAPTERS_COMPLETED", "source": "chapters_completed"},
+		{"api_name": "STAT_HEART_PIECES", "source": "heart_pieces"},
+		{"api_name": "STAT_CODEX_UNLOCKED", "source": "codex_unlocked"},
+		{"api_name": "STAT_ALLIES_SACRIFICED", "source": "allies_sacrificed"}
+	]
+}

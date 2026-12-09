@@ -18,6 +18,8 @@ extends Node
 
 signal initialized(is_ready: bool)
 signal overlay_toggled(active: bool)
+## Steam kapatılmadan hemen önce (bekleyen başarım/istatistik gönderimi için)
+signal shutting_down()
 
 enum Status { NOT_STARTED, DISABLED, EXTENSION_MISSING, INIT_FAILED, READY, SHUT_DOWN }
 
@@ -93,6 +95,11 @@ func get_persona_name() -> String:
 	return _persona_name if is_ready() else ""
 
 
+## Steam hazırsa GodotSteam API nesnesi, değilse null (başarım servisi kullanır)
+func get_api() -> Object:
+	return _api if is_ready() else null
+
+
 ## 64 bit Steam kimliği; Steam hazır değilse 0 döner
 func get_steam_id() -> int:
 	return _steam_id if is_ready() else 0
@@ -116,6 +123,7 @@ func shutdown() -> void:
 	if status != Status.READY or _api == null:
 		return
 	_release_overlay_pause()
+	shutting_down.emit()
 	_api.steamShutdown()
 	_detach_api()
 	status = Status.SHUT_DOWN

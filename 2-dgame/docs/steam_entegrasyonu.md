@@ -75,6 +75,9 @@ depoya konmamalıdır.
   dokunulmaz. Servis duraklatılmışken de çalışır, böylece kapanış olayı kaçmaz.
 - **Steam istemcisi oyun açıkken kapanırsa** (`steam_shutdown`) oyun bağımsız modda sürer.
 - **Başsız çalışma:** Testler ve içe aktarma gibi başsız (headless) çalışmalarda Steam başlatılmaz.
+- **Diğer servisler:** Steam API nesnesine yalnızca `SteamService.get_api()` ile (Steam hazırken) erişilir;
+  `shutting_down` sinyali Steam kapatılmadan hemen önce yayılır. Başarım ve istatistikler:
+  `docs/steam_basarimlari.md`.
 
 ## Kullanılan API (4.24'e karşı doğrulandı)
 
