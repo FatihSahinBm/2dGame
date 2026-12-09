@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Two corrections to `AGENTS.md`, which is stale on these points:
 
-- **Autoloads exist.** Twelve are registered in `project.godot` (see Architecture).
+- **Autoloads exist.** Seventeen are registered in `project.godot`; the main ones are described under Architecture.
 - **The 300-line limit is already exceeded** by many scripts (`player.gd`, `audio_manager.gd`, `vlad_boss.gd`, `save_manager.gd`, …). Don't grow them; put new behaviour in a separate component script.
 
 ## Layout
@@ -69,6 +69,7 @@ Other entry points:
 | `InputControllerManager` | Gamepad detection, keyboard↔controller prompt glyphs, rumble. |
 | `InputRemap` | Key/controller rebinding: the editable action list, conflict rules, reset to defaults, persistence (`input_bindings` in `game_settings.json`), and rewriting key hints for rebound actions. UI is `scripts/ui/keybind_dialog.gd`, opened from the settings dialog. |
 | `WeatherManager` | Weather effects. |
+| `SteamService` | Steamworks lifecycle through the GodotSteam GDExtension in `addons/godotsteam/`: init at startup, callbacks every frame, shutdown on exit, overlay detection (pauses in levels). If Steam is unavailable the game runs standalone and `get_persona_name()` / `get_steam_id()` return empty values. Not initialised in headless runs. Reach Steam only through this service. Version, install and upgrade steps: `docs/steam_entegrasyonu.md`; test: `verify_steam_service.gd`. |
 
 `AudioManager` plays procedural sounds through `AudioStreamGenerator`. A generator must outlive its playback (the playback holds a raw pointer to it), so the manager keeps the most recent ones alive and deliberately does not free them at shutdown; freeing one early crashes the audio thread intermittently, typically at exit. Don't "tidy" that keep-alive away.
 
